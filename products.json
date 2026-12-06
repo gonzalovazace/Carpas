@@ -155,6 +155,24 @@
             "tipo": ["Dulce de leche", "Crema", "Mixto", "Nutella"]
           }
         },
+                {
+          "name": "Vaso de fruta chico",
+          "price": 8000,
+          "note": "Frutilla o uva"
+        },
+        {
+          "name": "Vaso de fruta grande",
+          "price": 9000,
+          "note": "Sandia, melon o mixto"
+        },
+        {
+          "name": "Yogur con granola",
+          "price": 8000
+        },
+        {
+          "name": "Vaso de frutillas y nutella",
+          "price": 9000
+        },
         {
           "name": "Waffle con nutella",
           "price": 9000
@@ -241,24 +259,6 @@
           "name": "Licuado grande",
           "price": 9000,
           "note": "Ejemplo: banana + leche"
-        },
-        {
-          "name": "Vaso de fruta chico",
-          "price": 8000,
-          "note": "Frutilla o uva"
-        },
-        {
-          "name": "Vaso de fruta grande",
-          "price": 9000,
-          "note": "Sandia, melon o mixto"
-        },
-        {
-          "name": "Yogur con granola",
-          "price": 8000
-        },
-        {
-          "name": "Vaso de frutillas y nutella",
-          "price": 9000
         },
         { "name": "Vaso de limonada chico", "price": 7000 },
         { "name": "Vaso de limonada grande", "price": 9000 }
