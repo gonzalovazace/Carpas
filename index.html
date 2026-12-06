@@ -596,6 +596,101 @@ fetch('products.json')
 
 function showCartModal(){ document.getElementById('cartModal').style.display = 'block'; }
 function hideCartModal(e){ if (e.target.id === 'cartModal') document.getElementById('cartModal').style.display = 'none'; }
+</script
+  <!-- ===== Popup Sushi (solo fines de semana) ===== -->
+<style>
+  #sushiPopup {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.75);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  #sushiPopup.open { display: flex; }
+
+  #sushiBox {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    max-width: 92vw;
+    animation: sushiIn .3s ease;
+  }
+  @keyframes sushiIn {
+    from { transform: scale(.9); opacity: 0; }
+    to   { transform: scale(1);  opacity: 1; }
+  }
+
+  #sushiImg {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto; height: auto;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+  }
+
+  #sushiClose {
+    position: absolute; top: -12px; right: -8px;
+    width: 38px; height: 38px;
+    border-radius: 50%; border: 2px solid #fff;
+    background: #111; color: #fff;
+    font-size: 20px; line-height: 1; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.4);
+  }
+
+  #sushiGo {
+    margin-top: 14px; width: 100%;
+    padding: 13px; border: none; border-radius: 10px;
+    background: #fff; color: #111;
+    font-size: 16px; font-weight: bold; cursor: pointer;
+  }
+</style>
+
+<div id="sushiPopup" role="dialog" aria-label="Sushi en la playa">
+  <div id="sushiBox">
+    <button id="sushiClose" aria-label="Cerrar">✕</button>
+    <img id="sushiImg" src="sushi-promo.jpg" alt="Sushi, ahora también en la playa">
+    <button id="sushiGo">Ver la carta</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var popup = document.getElementById('sushiPopup');
+  var KEY = 'sushiPopupVisto';
+
+  function cerrar() {
+    popup.classList.remove('open');
+    document.body.style.overflow = '';
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+
+  function abrir() {
+    popup.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // 0 = domingo, 6 = sábado  (para sumar viernes: agregá  || dia === 5)
+  var dia = new Date().getDay();
+  var esFinde = (dia === 0 || dia === 6);
+
+  // Para probarlo un día de semana: abrí tu sitio con  ?sushi=1  al final
+  var forzar = location.search.indexOf('sushi=1') !== -1;
+
+  var yaVisto = false;
+  try { yaVisto = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+
+  if ((esFinde && !yaVisto) || forzar) {
+    // Abre recién cuando la imagen cargó, así no aparece un cuadro vacío
+    var img = document.getElementById('sushiImg');
+    if (img.complete) abrir();
+    else img.onload = abrir;
+  }
+
+  document.getElementById('sushiClose').onclick = cerrar;
+  document.getElementById('sushiGo').onclick = cerrar;
+  popup.addEventListener('click', function (e) {
+    if (e.target === popup) cerrar();
+  });
+})();
 </script>
 </body>
 </html>
