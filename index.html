@@ -582,6 +582,13 @@ fetch('products.json')
      return res.json();
   })
   .then(json => {
+    // Sushi solo sábados y domingos (agregando ?sushi=1 al link se fuerza, para probar)
+    const dia = new Date().getDay(); // 0 = domingo, 6 = sábado
+    const esFinde = (dia === 0 || dia === 6) || location.search.includes('sushi=1');
+    if (json.categories && !esFinde) {
+      json.categories = json.categories.filter(c => c.id !== 'sushi');
+    }
+
     data = json;
     if(json.categories){
       renderMenu(json.categories);
