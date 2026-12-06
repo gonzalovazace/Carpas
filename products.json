@@ -1,5 +1,26 @@
 {
-  "categories": [
+  "categories": 
+      {
+      "id": "sushi",
+      "name": "🍣 Sushi (solo findes)",
+      "items": [
+        {
+          "name": "Tabla Mardel",
+          "description": "15 piezas: niguiri de pesca blanca, tamago, Buenos Aires, castaña y tartare",
+          "price": 35000
+        },
+        {
+          "name": "Tabla Santita",
+          "description": "15 piezas: geishas, niguiri de salmón, sashimi, salmón, sake, lima y New York",
+          "price": 35000
+        },
+        {
+          "name": "Tabla Veggie",
+          "description": "15 piezas: bito, keshi, tomacco, niguiri y tamago",
+          "price": 31000
+        }
+      ]
+    },
     {
       "id": "ensaladas",
       "name": "Ensaladas",
@@ -220,6 +241,24 @@
           "name": "Licuado grande",
           "price": 9000,
           "note": "Ejemplo: banana + leche"
+        },
+        {
+          "name": "Vaso de fruta chico",
+          "price": 8000,
+          "note": "Frutilla o uva"
+        },
+        {
+          "name": "Vaso de fruta grande",
+          "price": 9000,
+          "note": "Sandia, melon o mixto"
+        },
+        {
+          "name": "Yogur con granola",
+          "price": 8000
+        },
+        {
+          "name": "Vaso de frutillas y nutella",
+          "price": 9000
         },
         { "name": "Vaso de limonada chico", "price": 7000 },
         { "name": "Vaso de limonada grande", "price": 9000 }
