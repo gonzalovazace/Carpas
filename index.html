@@ -584,7 +584,10 @@ fetch('products.json')
   .then(json => {
     // Sushi solo sábados y domingos (agregando ?sushi=1 al link se fuerza, para probar)
     const dia = new Date().getDay(); // 0 = domingo, 6 = sábado
-    const esFinde = (dia === 0 || dia === 6) || location.search.includes('sushi=1');
+    const hoy = new Date();
+    const fecha = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+    const DIAS_ESPECIALES = ['2026-12-07', '2026-12-08']; // feriados / puentes con sushi
+    const esFinde = (dia === 0 || dia === 6) || DIAS_ESPECIALES.includes(fecha) || location.search.includes('sushi=1');
     if (json.categories && !esFinde) {
       json.categories = json.categories.filter(c => c.id !== 'sushi');
     }
@@ -677,7 +680,10 @@ function hideCartModal(e){ if (e.target.id === 'cartModal') document.getElementB
 
   // 0 = domingo, 6 = sábado  (para sumar viernes: agregá  || dia === 5)
   var dia = new Date().getDay();
-  var esFinde = (dia === 0 || dia === 6);
+var hoy = new Date();
+var fecha = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+var DIAS_ESPECIALES = ['2026-12-07', '2026-12-08']; // feriados / puentes con sushi
+var esFinde = (dia === 0 || dia === 6) || DIAS_ESPECIALES.indexOf(fecha) !== -1;
 
   // Para probarlo un día de semana: abrí tu sitio con  ?sushi=1  al final
   var forzar = location.search.indexOf('sushi=1') !== -1;
