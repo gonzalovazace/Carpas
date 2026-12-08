@@ -586,7 +586,7 @@ fetch('products.json')
     const dia = new Date().getDay(); // 0 = domingo, 6 = sábado
     const hoy = new Date();
     const fecha = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
-    const DIAS_ESPECIALES = ['2026-12-07', '2026-12-08']; // feriados / puentes con sushi
+    const DIAS_ESPECIALES = ['2026-12-07']; // feriados / puentes con sushi
     const esFinde = (dia === 0 || dia === 6) || DIAS_ESPECIALES.includes(fecha) || location.search.includes('sushi=1');
     if (json.categories && !esFinde) {
       json.categories = json.categories.filter(c => c.id !== 'sushi');
